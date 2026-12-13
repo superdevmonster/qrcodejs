@@ -36,6 +36,20 @@ qrcode.makeCode("http://naver.com"); // make another code.
 ## Browser Compatibility
 IE6~10, Chrome, Firefox, Safari, Opera, Mobile Safari, Android, Windows Mobile, ETC.
 
+## Development
+
+Run the UTF-8 regression tests for both the readable and minified builds with Node.js:
+
+```
+node --test test/utf8.test.js
+```
+
+After changing `qrcode.js`, regenerate the distributed minified file:
+
+```
+npx terser@5 qrcode.js --ecma 5 --compress --mangle --output qrcode.min.js
+```
+
 ## License
 MIT License
 

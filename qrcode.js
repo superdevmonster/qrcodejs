@@ -35,17 +35,25 @@ var QRCode;
 		for (var i = 0, l = this.data.length; i < l; i++) {
 			var byteArray = [];
 			var code = this.data.charCodeAt(i);
+			// Combine a UTF-16 surrogate pair before encoding its code point.
+			if (code >= 0xD800 && code <= 0xDBFF && i + 1 < l) {
+				var next = this.data.charCodeAt(i + 1);
+				if (next >= 0xDC00 && next <= 0xDFFF) {
+					code = 0x10000 + ((code - 0xD800) << 10) + (next - 0xDC00);
+					i++;
+				}
+			}
 
-			if (code > 0x10000) {
+			if (code >= 0x10000) {
 				byteArray[0] = 0xF0 | ((code & 0x1C0000) >>> 18);
 				byteArray[1] = 0x80 | ((code & 0x3F000) >>> 12);
 				byteArray[2] = 0x80 | ((code & 0xFC0) >>> 6);
 				byteArray[3] = 0x80 | (code & 0x3F);
-			} else if (code > 0x800) {
+			} else if (code >= 0x800) {
 				byteArray[0] = 0xE0 | ((code & 0xF000) >>> 12);
 				byteArray[1] = 0x80 | ((code & 0xFC0) >>> 6);
 				byteArray[2] = 0x80 | (code & 0x3F);
-			} else if (code > 0x80) {
+			} else if (code >= 0x80) {
 				byteArray[0] = 0xC0 | ((code & 0x7C0) >>> 6);
 				byteArray[1] = 0x80 | (code & 0x3F);
 			} else {
